@@ -1,0 +1,18 @@
+---
+import Page from "~/layouts/Page.astro";
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+
+<Page title={title} description={text} noindex>
+  <div class="message">
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <p><a href="/">See the photographs</a></p>
+  </div>
+</Page>
+
+<style>
+  .message { display: grid; gap: 1.5rem; align-content: start; min-height: 70vh; padding: clamp(1.5rem, 3vw, 3rem) var(--gutter); font-size: 1.25rem; }
+  h1 { font-family: "Sofia Sans Extra Condensed Variable", sans-serif; font-weight: 700; font-size: clamp(3.25rem, 11vw, 10rem); line-height: 0.88; color: var(--red); }
+</style>

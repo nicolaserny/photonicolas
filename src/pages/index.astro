@@ -1,0 +1,9 @@
+---
+import Page from "~/layouts/Page.astro";
+import PhotoList from "~/components/PhotoList.astro";
+import { photos } from "~/data/photos";
+---
+
+<Page photos={photos}>
+  <PhotoList photos={photos} heading="From 65° to 40° north" intro="Landscape and travel photographs by Nicolas Erny, ordered by latitude. Start at the waterfalls of northern Iceland and scroll south to Manhattan." />
+</Page>

@@ -1,0 +1,16 @@
+---
+import Page from "~/layouts/Page.astro";
+import PhotoList from "~/components/PhotoList.astro";
+import { galleries, inGallery, photo } from "~/data/photos";
+export const getStaticPaths = () => galleries.map((g) => ({ params: { gallery: g.slug }, props: g }));
+const { slug, title, description, cover } = Astro.props;
+const list = inGallery(slug);
+const intros = {
+  travel: "From the church at Hellnar to the streets of New York, by way of Paris, Gap and Montréal.",
+  "journey-into-nature": "Iceland, then Norway, then one wave near Vancouver.",
+};
+---
+
+<Page title={title} description={description} photos={list} cover={photo(cover)}>
+  <PhotoList photos={list} heading={title} intro={intros[slug]} />
+</Page>

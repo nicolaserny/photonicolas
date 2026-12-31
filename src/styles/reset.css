@@ -1,0 +1,19 @@
+@layer reset {
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { line-height: 1.5; min-height: 100svh; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+input, button, textarea { font: inherit; color: inherit; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.1; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip { position: absolute; left: 1rem; top: 0.5rem; z-index: 50; padding: 0.6rem 1rem; background: #000; color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+}

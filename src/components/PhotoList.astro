@@ -1,0 +1,96 @@
+---
+import PhotoLink from "./PhotoLink.astro";
+import { formatDate, formatLat, ratio, type Photo } from "~/data/photos";
+
+interface Props { photos: Photo[]; heading: string; intro: string }
+const { photos, heading, intro } = Astro.props;
+const sorted = photos.toSorted((a, b) => b.lat - a.lat);
+const degrees = [...new Set(sorted.map((p) => Math.floor(p.lat)))];
+const groups = degrees.map((deg) => {
+  const items = sorted.filter((p) => Math.floor(p.lat) === deg);
+  return { deg, items, countries: [...new Set(items.map((p) => p.country))].join(", ") };
+});
+const [north, south] = [degrees[0], degrees[degrees.length - 1]];
+---
+
+<div class="hero">
+  <h1>{heading}</h1>
+  <p>{intro}</p>
+</div>
+<div class="map">
+  <nav class="scale" aria-label="Latitudes">
+    <ol role="list">
+      {groups.map((g) => (
+        <li style={`--at:${((north - g.deg) / (north - south)).toFixed(3)}`}>
+          <a href={`#lat-${g.deg}`} aria-label={`${g.deg}° north, ${g.countries}`}>{g.deg}°</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  <div class="groups">
+    {groups.map((g, gi) => (
+      <section id={`lat-${g.deg}`} aria-labelledby={`h-${g.deg}`}>
+        <h2 id={`h-${g.deg}`}><span class="deg">{g.deg}°</span> <span class="country">{g.countries}</span></h2>
+        <ul role="list">
+          {g.items.map((p, i) => {
+            const shape = ratio(p) > 1.9 ? "wide" : ratio(p) < 1 ? "tall" : "normal";
+            return (
+              <li class={shape}>
+                <article>
+                  <PhotoLink photo={p} sizes={shape === "wide" ? "(min-width: 60rem) 70vw, 100vw" : "(min-width: 60rem) 48vw, 100vw"} eager={gi === 0 && i === 0} />
+                  <div class="text">
+                    <h3>{p.title}</h3>
+                    <p class="where">{p.place}, {formatLat(p)}<br />{formatDate(p.date)}</p>
+                    {p.note && <p>{p.note}</p>}
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .hero { padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) clamp(2.5rem, 4vw, 4rem); }
+  h1 { font-family: "Sofia Sans Extra Condensed Variable", sans-serif; font-weight: 700; font-size: clamp(3.25rem, 12.5vw, 14rem); line-height: 0.88; letter-spacing: -0.01em; color: var(--red); }
+  .hero p { font-size: 1.25rem; max-width: 36rem; margin-top: 1.5rem; }
+  .map { display: grid; padding-inline: var(--gutter); }
+  .scale { display: none; }
+  section { border-top: 2px solid var(--red); padding: 1rem 0 clamp(4rem, 9vw, 8rem); scroll-margin-top: 0; }
+  h2 { font-family: "Sofia Sans Extra Condensed Variable", sans-serif; color: var(--red); font-weight: 700; position: sticky; top: 0; z-index: 1; background: #fff; display: flex; align-items: baseline; gap: 1rem; padding-block: 0.25rem; }
+  .deg { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.85; }
+  .country { font-size: 1.5rem; }
+  section > ul { display: grid; gap: clamp(3rem, 6vw, 6rem); padding-top: 1rem; }
+  article { display: grid; gap: 1rem; }
+  .text { max-width: 26rem; }
+  h3 { font-size: 1.375rem; font-weight: 700; }
+  .where { color: #55606a; margin-block: 0.35rem 0.75rem; font-variant-numeric: tabular-nums; }
+  @media (min-width: 60rem) {
+    .map { grid-template-columns: 4.5rem 1fr; }
+    .scale { display: block; }
+    .scale ol { position: sticky; top: 10vh; height: 80vh; border-left: 2px solid var(--red); }
+    .scale li { position: absolute; top: calc(var(--at) * 100%); left: 0; transform: translateY(-50%); }
+    .scale a { display: block; padding: 0.15rem 0 0.15rem 1rem; line-height: 1.1; text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; background: linear-gradient(var(--red), var(--red)) 0 50% / 0.6rem 2px no-repeat; }
+    .scale a:hover, .scale a[aria-current] { color: var(--red); background-size: 0.9rem 4px; }
+    section { display: grid; grid-template-columns: minmax(9rem, 17vw) minmax(0, 1fr); gap: 2rem; }
+    h2 { display: block; align-self: start; top: 1.5rem; }
+    .country { display: block; margin-top: 0.75rem; line-height: 1.1; }
+    .normal article { grid-template-columns: minmax(0, 1fr) 14rem; gap: 1.5rem; align-items: end; }
+    .tall article { grid-template-columns: minmax(0, 28rem) 14rem; gap: 1.5rem; align-items: end; }
+  }
+</style>
+
+<script>
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".scale a")].map((a) => [a.hash.slice(1), a]));
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      links.get(entry.target.id)?.setAttribute("aria-current", "location");
+    }
+  }, { rootMargin: "-40% 0px -59% 0px" });
+  document.querySelectorAll("section[id^='lat-']").forEach((s) => observer.observe(s));
+</script>

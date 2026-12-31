@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://photonicolas.com/sitemap-index.xml

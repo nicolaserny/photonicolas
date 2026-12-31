@@ -1,0 +1,21 @@
+[build]
+command = "pnpm run typecheck && pnpm run build"
+publish = "dist"
+
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+"Cache-Control" = "public, max-age=31536000, immutable"
+
+# Old Adobe Portfolio URL of the home page
+[[redirects]]
+from = "/projects"
+to = "/"
+status = 301
+
+[[headers]]
+for = "/*"
+[headers.values]
+"X-Content-Type-Options" = "nosniff"
+"X-Frame-Options" = "DENY"
+"Referrer-Policy" = "strict-origin-when-cross-origin"

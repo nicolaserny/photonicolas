@@ -1,0 +1,31 @@
+---
+import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/sofia-sans-extra-condensed";
+import Base from "~/layouts/Base.astro";
+import NavLinks from "~/components/NavLinks.astro";
+import Signature from "~/components/Signature.astro";
+import SocialLinks from "~/components/SocialLinks.astro";
+import type { Photo } from "~/data/photos";
+
+interface Props { title?: string; description?: string; photos?: Photo[]; cover?: Photo; noindex?: boolean }
+---
+
+<Base {...Astro.props}>
+  <div class="page">
+    <header>
+      <a href="/" class="brand"><Signature /></a>
+      <nav aria-label="Main"><NavLinks /></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer><p>© Nicolas Erny</p><SocialLinks /></footer>
+  </div>
+</Base>
+
+<style>
+  :global(:root) { --font: "Sofia Sans Variable", sans-serif; }
+  .page { --red: #8e1f2f; --ink: #1d2327; --focus: #8e1f2f; --button: #8e1f2f; --gutter: clamp(1rem, 4vw, 4rem); background: #fff; color: var(--ink); font-family: "Sofia Sans Variable", sans-serif; font-size: 1.0625rem; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding: 1.25rem var(--gutter); }
+  .brand { display: block; }
+  .brand :global(.signature) { width: 11rem; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 2rem var(--gutter); background: var(--red); color: #fff; --focus: #fff; }
+</style>

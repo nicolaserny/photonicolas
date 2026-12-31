@@ -1,0 +1,42 @@
+---
+import { getImage, Image } from "astro:assets";
+import { formatDate, type Photo } from "~/data/photos";
+import { imageWidths } from "~/data/site";
+
+interface Props {
+  photo: Photo;
+  sizes: string;
+  eager?: boolean;
+}
+const { photo, sizes, eager = false } = Astro.props;
+const widths = [...imageWidths.filter((w) => w < photo.image.width), photo.image.width];
+const full = await getImage({ src: photo.image, width: photo.image.width, format: "webp" });
+---
+
+{/* A plain link to the large file; Viewer.astro turns it into a dialog when scripts run. */}
+<a
+  class="photo-link"
+  href={full.src}
+  data-viewer
+  data-title={photo.title}
+  data-meta={`${photo.place}, ${photo.country}. ${formatDate(photo.date)}`}
+  data-room={photo.room}
+  data-light={photo.light}
+  data-w={photo.image.width}
+  data-h={photo.image.height}
+>
+  <Image
+    src={photo.image}
+    alt={photo.alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</a>
+
+<style>
+  .photo-link { display: block; cursor: zoom-in; }
+  .photo-link :global(img) { width: 100%; }
+</style>

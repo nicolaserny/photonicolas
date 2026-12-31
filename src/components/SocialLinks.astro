@@ -1,0 +1,12 @@
+---
+import { site } from "~/data/site";
+---
+
+<ul role="list">
+  {site.social.map((s) => <li><a href={s.href} rel="me">{s.label}</a></li>)}
+</ul>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a { display: inline-block; padding: 0.5rem 0; text-underline-offset: 0.25em; }
+</style>

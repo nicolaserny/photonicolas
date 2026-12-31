@@ -1,0 +1,14 @@
+---
+import Page from "~/layouts/Page.astro";
+import ContactForm from "~/components/ContactForm.astro";
+---
+
+<Page title="Contact" description="Write to Nicolas Erny, landscape and travel photographer.">
+  <div class="contact"><h1>Contact</h1><ContactForm /></div>
+</Page>
+
+<style>
+  .contact { display: grid; gap: 2rem; padding: clamp(2rem, 7vw, 6rem) var(--gutter); min-height: 70vh; align-content: start; }
+  h1 { font-family: "Sofia Sans Extra Condensed Variable", sans-serif; font-weight: 700; font-size: clamp(3.25rem, 11vw, 10rem); line-height: 0.88; color: var(--red); }
+  @media (min-width: 60rem) { .contact { grid-template-columns: 1fr 1fr; } }
+</style>
