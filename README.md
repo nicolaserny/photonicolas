@@ -16,6 +16,10 @@ pnpm build       # output in dist/
 
 Order, responsive sizes and structured data are generated.
 
+## Analytics
+
+Page views are sent to [Plausible](https://plausible.io) by `src/components/Analytics.astro`, under the domain set as `site` in `astro.config.mjs`. Only visits to that domain are counted.
+
 ## Design
 
 Photographs are ordered by latitude, from north to south. This design ("Latitude") was chosen over a horizontal strip and a one-photo-per-screen layout.

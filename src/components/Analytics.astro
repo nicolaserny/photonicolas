@@ -1,0 +1,10 @@
+---
+// Plausible Analytics: cookieless page views. Only the live site is counted, not local or Netlify preview builds.
+---
+
+<script>
+  import { init } from "@plausible-analytics/tracker";
+
+  const domain = new URL(import.meta.env.SITE).hostname;
+  if (location.hostname.replace(/^www\./, "") === domain) init({ domain });
+</script>
