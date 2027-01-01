@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import "~/styles/reset.css";
 import { photo, type Photo } from "~/data/photos";
 import { site } from "~/data/site";
+import Analytics from "~/components/Analytics.astro";
 import Viewer from "~/components/Viewer.astro";
 
 interface Props {
@@ -72,6 +73,7 @@ const jsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
